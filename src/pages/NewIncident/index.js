@@ -35,7 +35,10 @@ export default function NewIncident() {
       history.push('/profile');
 
     } catch (error) {
-      alert('Erro ao cadastrar caso, tente novamente')
+      alert(
+        (error.response && error.response.data && error.response.data.message) ||
+        'Erro ao cadastrar caso, tente novamente'
+      )
     }
   }
 

@@ -33,7 +33,10 @@ export default function Register() {
 
             history.push('/')
         } catch (err) {
-            alert('Erro no cadastro, tente novamente.');
+            alert(
+                (err.response && err.response.data && err.response.data.message) ||
+                'Erro no cadastro, tente novamente.'
+            );
             
         }
         

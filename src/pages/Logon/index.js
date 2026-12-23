@@ -23,8 +23,10 @@ export default function Logon(){
             
             history.push('/profile');
         } catch (err) {
-            alert('Falha no login, tente novamente.');
-            
+            alert(
+                (err.response && err.response.data && err.response.data.message) ||
+                'Falha no login, tente novamente.'
+            );
         }
     }
 
